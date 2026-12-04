@@ -11,7 +11,6 @@ export default function GalleryPage() {
   const [albums, setAlbums] = useState<GalleryAlbum[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -41,7 +40,7 @@ export default function GalleryPage() {
       isActive = false;
       controller.abort();
     };
-  }, [reloadKey]);
+  }, []);
 
   return (
     <div className="flex flex-col min-h-screen text-neutral-content">
@@ -81,21 +80,16 @@ export default function GalleryPage() {
               <h2 className="text-xl font-bold uppercase tracking-wider text-white">
                 Gallery unavailable
               </h2>
-              <p className="mt-1 text-sm text-white/60">{error}</p>
+              <p className="mt-1 text-sm text-white/60">
+                The gallery is currently unavailable. Please check back later.
+              </p>
             </div>
-            <button
-              type="button"
-              onClick={() => setReloadKey((key) => key + 1)}
-              className="cursor-pointer rounded-full bg-[#f0b405] px-6 py-2.5 text-xs font-extrabold uppercase tracking-widest text-[#00060e] transition-transform hover:scale-105"
-            >
-              Try again
-            </button>
           </div>
         ) : albums.length === 0 ? (
           <div className="liquid-glass mx-auto flex max-w-md flex-col items-center gap-3 rounded-2xl border border-white/10 px-6 py-12 text-center section-fade-in">
             <Icon icon="lucide:images" className="h-12 w-12 text-white/40" />
             <h2 className="text-xl font-bold uppercase tracking-wider text-white">
-              Coming soon
+              Coming soon...
             </h2>
             <p className="text-sm text-white/60">
               The gallery for this year is being uploaded. Please check back
