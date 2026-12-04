@@ -45,15 +45,13 @@ const timelineEvents: TimelineEvent[] = [
   },
   {
     date: "20th September, 2026",
-    title: "Main Event",
+    title: "Main Event (Ended)",
     icon: "lucide:trophy",
     side: "right",
-    active: true,
-    circleClass:
-      "bg-green-500/20 border-green-500 shadow-lg shadow-green-500/20 animate-pulse",
-    iconClass: "text-green-400",
-    dateColorClass: "text-green-400",
-    cardClass: "pulse-card-orange border-green-500/40",
+    circleClass: "bg-black/40 border-white/10 grayscale",
+    iconClass: "text-white/30",
+    dateColorClass: "text-white/30",
+    cardClass: "grayscale opacity-50",
   },
 ];
 
